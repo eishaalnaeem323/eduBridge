@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Sessions | EduBridge</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/live-sessions.css">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../../index.html" class="brand">
+            <span>E</span> EduBridge
+        </a>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html" class="side-link">▦ Dashboard</a>
+            <a href="find-tutors.html" class="side-link">♙ Find Tutors</a>
+            <a href="courses.html" class="side-link">▤ My Courses</a>
+            <a href="live-sessions.html" class="side-link active">◷ Live Sessions</a>
+            <a href="#" class="side-link">✎ Assignments</a>
+            <a href="#" class="side-link">◎ Community & Q&A</a>
+
+            <p class="menu-label account-label">ACCOUNT</p>
+
+            <a href="#" class="side-link">▣ Payments</a>
+            <a href="#" class="side-link">♙ My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-box">
+                <strong>Need Help?</strong>
+                <p>We're here to support your learning journey.</p>
+                <a href="#">Get Support →</a>
+            </div>
+
+            <a href="../auth/login.html" class="logout">↪ Log Out</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="sessionSearch"
+                       placeholder="Search sessions or tutors...">
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">ST</div>
+                <div>
+                    <strong>Student Name</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Sessions Page -->
+        <div class="page-content" id="sessionsContent">
+
+            <section class="page-heading">
+                <div>
+                    <span class="eyebrow">INTERACTIVE LEARNING</span>
+                    <h1>Live Learning Sessions</h1>
+                    <p>Join your scheduled classes and learn directly from experienced tutors.</p>
+                </div>
+            </section>
+
+
+            <!-- Statistics -->
+            <div class="row g-3 stats-row">
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon teal-bg">◷</div>
+                        <span>Upcoming Sessions</span>
+                        <h2>02</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon green-bg">●</div>
+                        <span>Live Now</span>
+                        <h2>01</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon blue-bg">✓</div>
+                        <span>Completed Sessions</span>
+                        <h2>08</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Filters -->
+            <section class="filter-panel">
+
+                <div class="filter-heading">
+                    <div>
+                        <h3>Your Scheduled Classes</h3>
+                        <p>Manage and access your learning sessions.</p>
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="">All Sessions</option>
+                        <option value="live">Live Now</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="rescheduled">Rescheduled</option>
+                    </select>
+                </div>
+
+            </section>
+
+
+            <!-- Session Cards -->
+            <section class="session-section">
+
+                <div class="row g-4" id="sessionResults">
+
+                    <!-- Live Session -->
+                    <div class="col-md-6 session-item"
+                         data-title="Mathematics Revision Class"
+                         data-tutor="Ali Muhammad"
+                         data-status="live">
+
+                        <div class="session-card">
+
+                            <div class="session-card-top">
+                                <span class="status live-status">
+                                    ● Live Now
+                                </span>
+                                <span class="session-type">Online Class</span>
+                            </div>
+
+                            <div class="session-icon mathematics-icon">📐</div>
+
+                            <h3>Mathematics Revision Class</h3>
+                            <p class="session-tutor">Tutor: Ali Muhammad</p>
+
+                            <div class="session-info">
+                                <span>📅 Today</span>
+                                <strong>10:00 PM – 10:45 PM</strong>
+                            </div>
+
+                            <div class="session-info">
+                                <span>📚 Subject</span>
+                                <strong>Mathematics</strong>
+                            </div>
+
+                            <div class="session-info">
+                                <span>👥 Participants</span>
+                                <strong>Student and Tutor</strong>
+                            </div>
+
+                            <button class="join-button"
+                                    data-join-session>
+                                Join Live Session →
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Upcoming Session -->
+                    <div class="col-md-6 session-item"
+                         data-title="Introduction to Programming"
+                         data-tutor="Sara Khan"
+                         data-status="upcoming">
+
+                        <div class="session-card">
+
+                            <div class="session-card-top">
+                                <span class="status upcoming-status">
+                                    Upcoming
+                                </span>
+                                <span class="session-type">Online Class</span>
+                            </div>
+
+                            <div class="session-icon programming-icon">💻</div>
+
+                            <h3>Introduction to Programming</h3>
+                            <p class="session-tutor">Tutor: Sara Khan</p>
+
+                            <div class="session-info">
+                                <span>📅 Date</span>
+                                <strong>December 3, 2026</strong>
+                            </div>
+
+                            <div class="session-info">
+                                <span>◷ Time</span>
+                                <strong>5:00 PM – 6:00 PM</strong>
+                            </div>
+
+                            <div class="session-info">
+                                <span>📚 Subject</span>
+                                <strong>Computer Science</strong>
+                            </div>
+
+                            <button class="details-button"
+                                    data-session-details>
+                                View Session Details
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Rescheduled Session -->
+                    <div class="col-md-6 session-item"
+                         data-title="English Communication Practice"
+                         data-tutor="Ayesha Malik"
+                         data-status="rescheduled">
+
+                        <div class="session-card">
+
+                            <div class="session-card-top">
+                                <span class="status rescheduled-status">
+                                    Rescheduled
+                                </span>
+                                <span class="session-type">Online Class</span>
+                            </div>
+
+                            <div class="session-icon english-icon">📚</div>
+
+                            <h3>English Communication Practice</h3>
+                            <p class="session-tutor">Tutor: Ayesha Malik</p>
+
+                            <div class="session-info">
+                                <span>📅 New Date</span>
+                                <strong>December 5, 2026</strong>
+                            </div>
+
+                            <div class="session-info">
+                                <span>◷ New Time</span>
+                                <strong>6:30 PM – 7:30 PM</strong>
+                            </div>
+
+                            <div class="session-info">
+                                <span>📚 Subject</span>
+                                <strong>English</strong>
+                            </div>
+
+                            <button class="details-button"
+                                    data-session-details>
+                                View Session Details
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="emptyState" class="empty-state" hidden>
+                    <h3>No Sessions Found</h3>
+                    <p>Try another search or change the session filter.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Session Summary -->
+            <section class="summary-preview" id="summaryPreview" hidden>
+
+                <div class="summary-icon">✦</div>
+
+                <div>
+                    <span class="eyebrow">SESSION REVIEW</span>
+                    <h3>Session Summary (Sample Preview)</h3>
+                    <p>
+                        The Mathematics Revision Class covered algebraic
+                        equations, quadratic formulas and problem-solving
+                        examples. Students can review the topics discussed
+                        after the session.
+                    </p>
+                    <small>Sample content – AI summary integration is pending.</small>
+                </div>
+
+            </section>
+
+
+            <footer class="page-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </div>
+
+
+        <!-- Live Classroom -->
+        <section class="classroom" id="classroom" hidden>
+
+            <header class="classroom-header">
+
+                <div>
+                    <span class="live-indicator">● LIVE SESSION</span>
+                    <h2 id="roomTitle">Mathematics Revision Class</h2>
+                    <small id="roomTutor">Tutor: Ali Muhammad</small>
+                </div>
+
+                <button class="leave-button" id="leaveRoom">
+                    Leave Classroom
+                </button>
+
+            </header>
+
+
+            <div class="classroom-layout">
+
+                <!-- Classroom Main Area -->
+                <div class="classroom-main">
+
+                    <div class="video-stage">
+
+                        <!-- Tutor Placeholder -->
+                        <div class="video-tile tutor-tile">
+
+                            <div class="person-avatar">AM</div>
+
+                            <h3>Ali Muhammad</h3>
+                            <p>Tutor</p>
+
+                            <span class="connection-label">
+                                Remote video connection pending
+                            </span>
+
+                        </div>
+
+
+                        <!-- Student Camera -->
+                        <div class="video-tile student-tile">
+
+                            <video id="localVideo"
+                                   autoplay muted playsinline hidden></video>
+
+                            <div id="localPlaceholder">
+                                <div class="small-avatar">ST</div>
+                                <span>You</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Screen Share Preview -->
+                        <video id="screenVideo"
+                               class="screen-video"
+                               autoplay playsinline hidden></video>
+
+                    </div>
+
+
+                    <div class="classroom-status">
+                        <span id="mediaStatus">
+                            Camera and microphone are off
+                        </span>
+
+                        <span id="attendanceStatus">
+                            Attendance preview: Not joined
+                        </span>
+                    </div>
+
+
+                    <!-- Classroom Controls -->
+                    <div class="control-panel">
+
+                        <button class="control-button" id="cameraButton">
+                            <span>📷</span>
+                            Camera
+                        </button>
+
+                        <button class="control-button" id="micButton">
+                            <span>🎙️</span>
+                            Microphone
+                        </button>
+
+                        <button class="control-button" id="screenButton">
+                            <span>🖥️</span>
+                            Share Screen
+                        </button>
+
+                        <button class="control-button" id="whiteboardButton">
+                            <span>✎</span>
+                            Whiteboard
+                        </button>
+
+                        <button class="control-button" id="fileButton">
+                            <span>📎</span>
+                            Share File
+                        </button>
+
+                    </div>
+
+
+                    <!-- Whiteboard -->
+                    <div class="whiteboard-panel" id="whiteboardPanel" hidden>
+
+                        <div class="whiteboard-heading">
+                            <h3>Interactive Whiteboard</h3>
+                            <button id="clearBoard">Clear Board</button>
+                        </div>
+
+                        <canvas id="whiteboardCanvas"
+                                width="900"
+                                height="350"></canvas>
+
+                        <small>Draw using your mouse or touch screen.</small>
+
+                    </div>
+
+
+                    <!-- Shared Files -->
+                    <div class="shared-files">
+                        <h3>Shared Learning Materials</h3>
+
+                        <ul id="fileList">
+                            <li>No files shared yet.</li>
+                        </ul>
+
+                        <input type="file" id="fileInput" hidden multiple>
+                    </div>
+
+                </div>
+
+
+                <!-- Chat Sidebar -->
+                <aside class="chat-panel">
+
+                    <div class="chat-heading">
+                        <h3>Session Chat</h3>
+                        <span>Participants: 2</span>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+
+                        <div class="message received">
+                            <strong>Ali Muhammad</strong>
+                            <p>Welcome to today's mathematics revision class!</p>
+                            <small>Sample message</small>
+                        </div>
+
+                        <div class="message sent">
+                            <strong>You</strong>
+                            <p>Thank you! I am ready.</p>
+                            <small>Sample message</small>
+                        </div>
+
+                    </div>
+
+
+                    <form class="chat-form" id="chatForm">
+
+                        <input type="text" id="chatInput"
+                               placeholder="Write a message..."
+                               autocomplete="off"
+                               required>
+
+                        <button type="submit">➤</button>
+
+                    </form>
+
+                    <p class="chat-note">
+                        Chat is currently a local frontend preview.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/live-sessions.js"></script>
+
+</body>
+</html>

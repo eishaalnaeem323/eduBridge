@@ -1,0 +1,164 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | EduBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <script src="../../assets/js/auth.js" defer></script>
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-container">
+
+        <aside class="auth-brand-panel">
+            <div class="auth-logo">Edu<span>Bridge</span></div>
+
+            <h2>Start Your Learning Journey Today.</h2>
+
+            <p>
+                Join EduBridge to discover learning opportunities,
+                connect with tutors and achieve your educational goals.
+            </p>
+
+            <div class="auth-benefits">
+                <p>âœ“ Personalized learning opportunities</p>
+                <p>âœ“ Experienced tutors and mentors</p>
+                <p>âœ“ Flexible learning and support</p>
+            </div>
+        </aside>
+
+        <section class="auth-form-panel">
+
+            <a href="../../index.html" class="auth-back">
+                â† Back to Homepage
+            </a>
+
+            <h1>Create Account</h1>
+            <p class="auth-subtitle">
+                Fill in your details to join EduBridge.
+            </p>
+
+            <form class="auth-form" method="post" action="#" data-auth-form="register">
+
+                <div class="auth-field">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="role">Account Type</label>
+
+                    <select id="role" name="role" required>
+                        <option value="">Select your account type</option>
+                        <option value="student">Student</option>
+                        <option value="tutor">Tutor</option>
+                        <option value="parent">Parent / Guardian</option>
+                    </select>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="password"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="confirmPassword"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <label class="auth-checkbox">
+                    <input type="checkbox" required>
+                    <span>
+                        I agree to the EduBridge terms and conditions.
+                    </span>
+                </label>
+
+                <div class="auth-message"
+                     role="status"
+                     aria-live="polite"></div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Already have an account?
+                <a href="login.html">Log In</a>
+            </div>
+
+            <p class="auth-note">
+                Email verification will be required before full account
+                access is activated.
+            </p>
+
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
+

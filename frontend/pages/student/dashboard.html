@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | EduBridge</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/student.css">
+
+    <script src="../../assets/js/student.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../../index.html" class="dashboard-brand">
+            <span>E</span> EduBridge
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="side-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="find-tutors.html" class="side-link">
+                <span>♙</span> Find Tutors
+            </a>
+
+            <a href="courses.html" class="side-link">
+                <span>▤</span> My Courses
+            </a>
+
+            <a href="live-sessions.html" class="side-link">
+                <span>◷</span> Live Sessions
+            </a>
+
+            <a href="assignments.html" class="side-link">
+                <span>✎</span> Assignments
+            </a>
+
+            <a href="#community" class="side-link">
+                <span>◎</span> Community & Q&A
+            </a>
+
+            <p class="sidebar-label mt-4">ACCOUNT</p>
+
+            <a href="payments.html" class="side-link">
+                <span>▣</span> Payments
+            </a>
+
+            <a href="#profile" class="side-link">
+                <span>♙</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <strong>Need Help?</strong>
+                <p>We're here to support your learning journey.</p>
+                <a href="#community">Get Support →</a>
+            </div>
+
+            <a href="pages/auth/login.html" class="logout-link">
+                ↪ Log Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="topbar-search">
+                <span>⌕</span>
+                <input type="search"
+                       id="dashboardSearch"
+                       placeholder="Search tutors, courses...">
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn"
+                        id="notificationButton"
+                        aria-label="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="student-user">
+                    <div class="user-avatar">ST</div>
+                    <div>
+                        <strong>Student Name</strong>
+                        <small>Student Account</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-body" id="overview">
+
+            <!-- Welcome -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">STUDENT WORKSPACE</p>
+                    <h1>Welcome back, Student! 👋</h1>
+                    <p>Keep learning, stay focused and make progress every day.</p>
+                </div>
+
+                <a href="find-tutors.html" class="dashboard-primary-btn">
+                    Find a Tutor →
+                </a>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <p>Active Courses</p>
+                    <h2>03</h2>
+                    <small>Courses you're learning</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">◷</div>
+                    <p>Upcoming Sessions</p>
+                    <h2>02</h2>
+                    <small>Scheduled learning sessions</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">✎</div>
+                    <p>Pending Assignments</p>
+                    <h2>04</h2>
+                    <small>Tasks requiring attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">↗</div>
+                    <p>Learning Progress</p>
+                    <h2>72%</h2>
+                    <small>Overall progress overview</small>
+                </div>
+
+            </section>
+
+
+            <!-- Tutor Recommendations -->
+            <section class="dashboard-section" id="tutors">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Recommended Tutors</h2>
+                        <p>Explore tutors who match your learning interests.</p>
+                    </div>
+
+                    <a href="find-tutors.html" class="view-link">View All →</a>
+                </div>
+
+                <div class="row g-3 tutor-grid">
+
+                    <div class="col-md-6 col-xl-4 tutor-item">
+                        <div class="content-card tutor-card">
+                            <div class="tutor-avatar teal">AM</div>
+                            <h5>Ali Muhammad</h5>
+                            <p>Mathematics Tutor</p>
+                            <div class="tutor-rating">★ 4.9 <span>(32 reviews)</span></div>
+                            <div class="tutor-info">
+                                <span>Verified Tutor</span>
+                                <strong>Rs. 1,500/hr</strong>
+                            </div>
+                            <button class="card-action">View Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4 tutor-item">
+                        <div class="content-card tutor-card">
+                            <div class="tutor-avatar blue">SK</div>
+                            <h5>Sara Khan</h5>
+                            <p>Computer Science Tutor</p>
+                            <div class="tutor-rating">★ 4.8 <span>(26 reviews)</span></div>
+                            <div class="tutor-info">
+                                <span>Verified Tutor</span>
+                                <strong>Rs. 1,800/hr</strong>
+                            </div>
+                            <button class="card-action">View Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4 tutor-item">
+                        <div class="content-card tutor-card">
+                            <div class="tutor-avatar orange">HA</div>
+                            <h5>Hassan Ahmed</h5>
+                            <p>Physics Tutor</p>
+                            <div class="tutor-rating">★ 4.7 <span>(19 reviews)</span></div>
+                            <div class="tutor-info">
+                                <span>Verified Tutor</span>
+                                <strong>Rs. 1,300/hr</strong>
+                            </div>
+                            <button class="card-action">View Profile</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Courses -->
+            <section class="dashboard-section" id="courses">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Continue Learning</h2>
+                        <p>Pick up where you left off.</p>
+                    </div>
+
+                    <a href="courses.html" class="view-link">My Courses →</a>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="content-card course-card">
+                            <div class="course-top">
+                                <span class="course-icon">💻</span>
+                                <span class="course-status">In Progress</span>
+                            </div>
+
+                            <h5>Introduction to Programming</h5>
+                            <p>Computer Science</p>
+
+                            <div class="progress-details">
+                                <span>Course Progress</span>
+                                <strong>65%</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:65%"></div>
+                            </div>
+
+                            <button class="card-action mt-3">Continue Course →</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="content-card course-card">
+                            <div class="course-top">
+                                <span class="course-icon">📐</span>
+                                <span class="course-status">In Progress</span>
+                            </div>
+
+                            <h5>Advanced Mathematics</h5>
+                            <p>Mathematics</p>
+
+                            <div class="progress-details">
+                                <span>Course Progress</span>
+                                <strong>40%</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div class="progress-bar" style="width:40%"></div>
+                            </div>
+
+                            <button class="card-action mt-3">Continue Course →</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sessions and Assignments -->
+            <div class="row g-4 dashboard-section">
+
+                <div class="col-lg-6" id="sessions">
+
+                    <div class="section-title">
+                        <div>
+                            <h2>Upcoming Sessions</h2>
+                            <p>Your scheduled learning activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+
+                        <div class="activity-item">
+                            <div class="activity-date">
+                                <strong>12</strong>
+                                <span>DEC</span>
+                            </div>
+
+                            <div class="activity-info">
+                                <strong>Mathematics Session</strong>
+                                <p>Ali Muhammad · 10:00 AM</p>
+                            </div>
+
+                            <span class="status-tag">Scheduled</span>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-date">
+                                <strong>14</strong>
+                                <span>DEC</span>
+                            </div>
+
+                            <div class="activity-info">
+                                <strong>Programming Session</strong>
+                                <p>Sara Khan · 02:00 PM</p>
+                            </div>
+
+                            <span class="status-tag">Scheduled</span>
+                        </div>
+
+                        <a href="live-sessions.html" class="view-link mt-3 d-inline-block">
+                            View All Sessions →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6" id="assignments">
+
+                    <div class="section-title">
+                        <div>
+                            <h2>Recent Assignments</h2>
+                            <p>Keep track of your academic tasks.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+
+                        <div class="assignment-item">
+                            <div class="assignment-icon">📄</div>
+                            <div class="activity-info">
+                                <strong>Programming Project</strong>
+                                <p>Due: 15 December</p>
+                            </div>
+                            <span class="status-tag pending">Pending</span>
+                        </div>
+
+                        <div class="assignment-item">
+                            <div class="assignment-icon">📘</div>
+                            <div class="activity-info">
+                                <strong>Mathematics Exercises</strong>
+                                <p>Due: 18 December</p>
+                            </div>
+                            <span class="status-tag">Submitted</span>
+                        </div>
+
+                        <a href="assignments.html" class="view-link mt-3 d-inline-block">
+                            View All Assignments →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Community and Payments -->
+            <div class="row g-4 dashboard-section">
+
+                <div class="col-lg-7" id="community">
+
+                    <div class="section-title">
+                        <div>
+                            <h2>Learning Community</h2>
+                            <p>Connect, discuss and learn together.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card community-card">
+
+                        <div class="community-icon">◎</div>
+
+                        <div>
+                            <h5>Have a Question?</h5>
+                            <p>
+                                Share academic questions, explore discussions
+                                and learn from the community.
+                            </p>
+                            <a href="#community" class="view-link">
+                                Explore Discussions →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-5" id="payments">
+
+                    <div class="section-title">
+                        <div>
+                            <h2>Payment Overview</h2>
+                            <p>Your recent transactions.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-card payment-card">
+
+                        <p>Total Transactions</p>
+                        <h3>Rs. 8,500</h3>
+
+                        <div class="payment-detail">
+                            <span>Recent Course Payment</span>
+                            <strong>Rs. 3,000</strong>
+                        </div>
+
+                        <a href="payments.html" class="view-link">
+                            View Payment History →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Profile -->
+            <section class="dashboard-section" id="profile">
+
+                <div class="content-card profile-summary">
+
+                    <div class="user-avatar large">ST</div>
+
+                    <div>
+                        <h5>Student Profile</h5>
+                        <p>Manage your personal information and learning preferences.</p>
+                    </div>
+
+                    <a href="#profile" class="dashboard-primary-btn">
+                        Manage Profile
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+</body>
+</html>

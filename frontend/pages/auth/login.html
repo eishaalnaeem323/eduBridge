@@ -1,0 +1,122 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EduBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <script src="../../assets/js/auth.js" defer></script>
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-container">
+
+        <aside class="auth-brand-panel">
+            <div class="auth-logo">Edu<span>Bridge</span></div>
+
+            <h2>Welcome Back to Your Learning Journey.</h2>
+
+            <p>
+                Continue learning, connect with experienced tutors
+                and make progress towards your academic goals.
+            </p>
+
+            <div class="auth-benefits">
+                <p>âœ“ Access your learning dashboard</p>
+                <p>âœ“ Connect with qualified tutors</p>
+                <p>âœ“ Track your academic progress</p>
+            </div>
+        </aside>
+
+        <section class="auth-form-panel">
+
+            <a href="../../index.html" class="auth-back">
+                â† Back to Homepage
+            </a>
+
+            <h1>Welcome Back!</h1>
+            <p class="auth-subtitle">
+                Enter your details to access your EduBridge account.
+            </p>
+
+            <form class="auth-form" method="post" action="#" data-auth-form="login">
+
+                <div class="auth-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="password"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label>
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <a href="forgot-password.html">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <div class="auth-message"
+                     role="status"
+                     aria-live="polite"></div>
+
+                <button type="submit" class="auth-button">
+                    Log In
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <p class="auth-note">
+                Account authentication will be connected to the
+                EduBridge backend during integration.
+            </p>
+
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
+

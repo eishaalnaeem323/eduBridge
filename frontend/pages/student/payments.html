@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | EduBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/payments.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../../index.html" class="brand">
+            <span class="brand-icon">E</span>
+            EduBridge
+        </a>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+            <a href="find-tutors.html" class="nav-link">♙ Find Tutors</a>
+            <a href="courses.html" class="nav-link">▤ My Courses</a>
+            <a href="live-sessions.html" class="nav-link">◷ Live Sessions</a>
+            <a href="assignments.html" class="nav-link">✎ Assignments</a>
+            <a href="#" class="nav-link">◎ Community & Q&A</a>
+
+            <p class="nav-heading account-heading">ACCOUNT</p>
+
+            <a href="payments.html" class="nav-link active">▣ Payments</a>
+            <a href="#" class="nav-link">♙ My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <strong>Need Help?</strong>
+                <p>We're here to support your learning journey.</p>
+                <a href="#">Get Support →</a>
+            </div>
+
+            <a href="../auth/login.html" class="logout-link">↪ Log Out</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="transactionSearch"
+                       placeholder="Search transactions...">
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">ST</div>
+                <div>
+                    <strong>Student Name</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <main class="page-content">
+
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">STUDENT WORKSPACE</span>
+                    <h1>Payments & Transactions</h1>
+                    <p>Manage your payments, track transactions and view your escrow status.</p>
+                </div>
+
+                <span class="demo-label">Frontend Demo</span>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-icon blue">▣</div>
+                    <p>Total Paid</p>
+                    <h2 id="totalPaid">Rs. 0</h2>
+                    <small>Successful payments</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">◷</div>
+                    <p>Pending Payments</p>
+                    <h2 id="pendingPayments">0</h2>
+                    <small>Awaiting confirmation</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">◆</div>
+                    <p>Escrow Held</p>
+                    <h2 id="escrowHeld">Rs. 0</h2>
+                    <small>Funds awaiting approval</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon purple">↩</div>
+                    <p>Refund Requests</p>
+                    <h2 id="refundRequests">0</h2>
+                    <small>Requests submitted</small>
+                </div>
+
+            </section>
+
+
+            <!-- Payment Form and Escrow -->
+            <section class="main-grid">
+
+                <div class="panel payment-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Make a Payment</h2>
+                            <p>Enter the details of the service you want to pay for.</p>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm">
+
+                        <div class="form-group">
+                            <label for="serviceType">Payment For</label>
+                            <select id="serviceType" required>
+                                <option value="">Select service type</option>
+                                <option value="Course">Course Enrollment</option>
+                                <option value="Live Session">Live Tutoring Session</option>
+                                <option value="Assignment">Assignment / Project</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceName">Course or Service Name</label>
+                            <input type="text" id="serviceName"
+                                   placeholder="Enter course or service name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tutorName">Tutor Name</label>
+                            <input type="text" id="tutorName"
+                                   placeholder="Enter tutor name" required>
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="paymentAmount">Amount (PKR)</label>
+                                <input type="number" id="paymentAmount"
+                                       placeholder="e.g. 1500" min="1" step="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentMethod">Payment Method</label>
+                                <select id="paymentMethod" required>
+                                    <option value="">Select method</option>
+                                    <option value="Card">Debit / Credit Card</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Digital Wallet">Digital Wallet</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Continue to Payment →
+                        </button>
+
+                        <p id="paymentMessage" class="form-message">
+                            Demo mode: No actual payment will be processed.
+                        </p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Escrow Information -->
+                <div class="panel escrow-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Escrow Protection</h2>
+                            <p>Understand how your payments are protected.</p>
+                        </div>
+                    </div>
+
+                    <div class="escrow-intro">
+                        <div class="shield-icon">✓</div>
+                        <div>
+                            <strong>Secure Payment Process</strong>
+                            <p>Eligible payments are held until the agreed service is completed and approved.</p>
+                        </div>
+                    </div>
+
+                    <div class="escrow-steps">
+
+                        <div class="escrow-step">
+                            <span class="step-number">01</span>
+                            <div>
+                                <strong>Payment Received</strong>
+                                <p>Student makes the payment.</p>
+                            </div>
+                        </div>
+
+                        <div class="escrow-step">
+                            <span class="step-number">02</span>
+                            <div>
+                                <strong>Funds Held</strong>
+                                <p>Eligible funds remain in escrow.</p>
+                            </div>
+                        </div>
+
+                        <div class="escrow-step">
+                            <span class="step-number">03</span>
+                            <div>
+                                <strong>Service Completed</strong>
+                                <p>Student reviews the delivered service.</p>
+                            </div>
+                        </div>
+
+                        <div class="escrow-step">
+                            <span class="step-number">04</span>
+                            <div>
+                                <strong>Funds Released</strong>
+                                <p>Funds are released according to platform rules.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Transaction History -->
+            <section class="panel transactions-panel">
+
+                <div class="panel-heading transaction-heading">
+
+                    <div>
+                        <h2>Transaction History</h2>
+                        <p>View and manage your recent payment records.</p>
+                    </div>
+
+                    <select id="statusFilter" class="filter-select">
+                        <option value="All">All Statuses</option>
+                        <option value="Successful">Successful</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Payment Status</th>
+                                <th>Escrow</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionsBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyState" class="empty-state" hidden>
+                    No transactions found.
+                </div>
+
+            </section>
+
+
+            <!-- Refund Information -->
+            <section class="panel refund-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Refund Requests</h2>
+                        <p>Track refund requests submitted for your transactions.</p>
+                    </div>
+                </div>
+
+                <div id="refundList" class="refund-list">
+                    <p class="empty-refund">No refund requests yet.</p>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="../../assets/js/payments.js"></script>
+
+</body>
+</html>

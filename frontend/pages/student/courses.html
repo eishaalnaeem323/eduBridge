@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courses | EduBridge</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/courses.css">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../../index.html" class="brand">
+            <span>E</span> EduBridge
+        </a>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html" class="side-link">▦ Dashboard</a>
+            <a href="find-tutors.html" class="side-link">♙ Find Tutors</a>
+            <a href="courses.html" class="side-link active">▤ My Courses</a>
+            <a href="#" class="side-link">◷ Live Sessions</a>
+            <a href="#" class="side-link">✎ Assignments</a>
+            <a href="#" class="side-link">◎ Community & Q&A</a>
+
+            <p class="menu-label account-label">ACCOUNT</p>
+
+            <a href="#" class="side-link">▣ Payments</a>
+            <a href="#" class="side-link">♙ My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-box">
+                <strong>Need Help?</strong>
+                <p>We're here to support your learning journey.</p>
+                <a href="#">Get Support →</a>
+            </div>
+
+            <a href="../auth/login.html" class="logout">↪ Log Out</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="courseSearch"
+                       placeholder="Search courses or subjects...">
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">ST</div>
+                <div>
+                    <strong>Student Name</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR LEARNING SPACE</span>
+                    <h1>Explore Courses</h1>
+                    <p>Discover courses, develop new skills and achieve your learning goals.</p>
+                </div>
+
+                <a href="dashboard.html" class="back-button">
+                    ← Dashboard
+                </a>
+
+            </section>
+
+
+            <!-- Course Filters -->
+            <section class="filter-panel">
+
+                <div>
+                    <h3>Find Your Course</h3>
+                    <p>Explore learning opportunities across different subjects.</p>
+                </div>
+
+                <div class="filter-controls">
+
+                    <div>
+                        <label for="subjectFilter">Subject</label>
+                        <select id="subjectFilter">
+                            <option value="">All Subjects</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="English">English</option>
+                            <option value="Biology">Biology</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="sortFilter">Sort Courses</label>
+                        <select id="sortFilter">
+                            <option value="recommended">Recommended</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="price">Lowest Price</option>
+                        </select>
+                    </div>
+
+                    <button id="resetFilters" class="reset-button">
+                        Reset Filters
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Available Courses -->
+            <section class="course-section" id="catalog">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Available Courses</h2>
+                        <p id="courseCount">Showing 6 courses</p>
+                    </div>
+                </div>
+
+
+                <div class="row g-4" id="courseResults">
+
+
+                    <!-- Course 1 -->
+                    <div class="col-md-6 col-xl-4 course-item"
+                         id="course-programming"
+                         data-title="Introduction to Programming"
+                         data-subject="Computer Science"
+                         data-tutor="Sara Khan"
+                         data-rating="4.9"
+                         data-price="2500"
+                         data-rank="1"
+                         data-duration="8 Weeks"
+                         data-overview="Learn the fundamentals of programming, problem solving and writing your first programs through structured lessons and practical exercises."
+                         data-prerequisites="No previous programming experience is required."
+                         data-outcomes="Understand programming fundamentals|Write basic programs|Use variables, conditions and loops|Develop problem-solving skills"
+                         data-outline="Module 1: Introduction to Programming|Module 2: Variables and Data Types|Module 3: Conditional Statements|Module 4: Loops and Functions">
+
+                        <div class="course-card">
+
+                            <div class="course-image programming">
+                                <span>💻</span>
+                                <small>COMPUTER SCIENCE</small>
+                            </div>
+
+                            <div class="course-body">
+
+                                <div class="course-meta">
+                                    <span>Beginner</span>
+                                    <span>8 Weeks</span>
+                                </div>
+
+                                <h3>Introduction to Programming</h3>
+
+                                <p class="instructor">Instructor: Sara Khan</p>
+
+                                <div class="course-rating">
+                                    ★ 4.9 <span>(42 reviews)</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <strong>Rs. 2,500</strong>
+                                    <button class="details-button" data-course-details>
+                                        View Details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Course 2 -->
+                    <div class="col-md-6 col-xl-4 course-item"
+                         id="course-mathematics"
+                         data-title="Advanced Mathematics"
+                         data-subject="Mathematics"
+                         data-tutor="Ali Muhammad"
+                         data-rating="4.8"
+                         data-price="2000"
+                         data-rank="2"
+                         data-duration="6 Weeks"
+                         data-overview="Strengthen your mathematical knowledge through algebra, calculus and structured problem-solving exercises."
+                         data-prerequisites="Basic algebra and arithmetic knowledge."
+                         data-outcomes="Understand advanced algebra|Solve mathematical equations|Learn calculus fundamentals|Improve analytical thinking"
+                         data-outline="Module 1: Algebra Fundamentals|Module 2: Functions and Graphs|Module 3: Differentiation|Module 4: Integration">
+
+                        <div class="course-card">
+
+                            <div class="course-image mathematics">
+                                <span>📐</span>
+                                <small>MATHEMATICS</small>
+                            </div>
+
+                            <div class="course-body">
+
+                                <div class="course-meta">
+                                    <span>Intermediate</span>
+                                    <span>6 Weeks</span>
+                                </div>
+
+                                <h3>Advanced Mathematics</h3>
+
+                                <p class="instructor">Instructor: Ali Muhammad</p>
+
+                                <div class="course-rating">
+                                    ★ 4.8 <span>(35 reviews)</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <strong>Rs. 2,000</strong>
+                                    <button class="details-button" data-course-details>
+                                        View Details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Course 3 -->
+                    <div class="col-md-6 col-xl-4 course-item"
+                         id="course-physics"
+                         data-title="Physics Fundamentals"
+                         data-subject="Physics"
+                         data-tutor="Hassan Ahmed"
+                         data-rating="4.7"
+                         data-price="1800"
+                         data-rank="3"
+                         data-duration="5 Weeks"
+                         data-overview="Explore important physics concepts including motion, forces, energy and practical applications."
+                         data-prerequisites="Basic mathematics knowledge."
+                         data-outcomes="Understand motion and forces|Learn energy principles|Solve physics problems|Apply scientific concepts"
+                         data-outline="Module 1: Introduction to Physics|Module 2: Motion and Forces|Module 3: Work and Energy|Module 4: Basic Electricity">
+
+                        <div class="course-card">
+
+                            <div class="course-image physics">
+                                <span>⚛️</span>
+                                <small>PHYSICS</small>
+                            </div>
+
+                            <div class="course-body">
+
+                                <div class="course-meta">
+                                    <span>Beginner</span>
+                                    <span>5 Weeks</span>
+                                </div>
+
+                                <h3>Physics Fundamentals</h3>
+
+                                <p class="instructor">Instructor: Hassan Ahmed</p>
+
+                                <div class="course-rating">
+                                    ★ 4.7 <span>(28 reviews)</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <strong>Rs. 1,800</strong>
+                                    <button class="details-button" data-course-details>
+                                        View Details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Course 4 -->
+                    <div class="col-md-6 col-xl-4 course-item"
+                         id="course-english"
+                         data-title="English Communication Skills"
+                         data-subject="English"
+                         data-tutor="Ayesha Malik"
+                         data-rating="4.9"
+                         data-price="1500"
+                         data-rank="4"
+                         data-duration="4 Weeks"
+                         data-overview="Improve your English communication through grammar, vocabulary, writing and speaking exercises."
+                         data-prerequisites="Basic understanding of English."
+                         data-outcomes="Improve spoken English|Build vocabulary|Develop writing skills|Communicate confidently"
+                         data-outline="Module 1: Grammar Basics|Module 2: Vocabulary Building|Module 3: Speaking Practice|Module 4: Writing Skills">
+
+                        <div class="course-card">
+
+                            <div class="course-image english">
+                                <span>📚</span>
+                                <small>ENGLISH</small>
+                            </div>
+
+                            <div class="course-body">
+
+                                <div class="course-meta">
+                                    <span>Beginner</span>
+                                    <span>4 Weeks</span>
+                                </div>
+
+                                <h3>English Communication Skills</h3>
+
+                                <p class="instructor">Instructor: Ayesha Malik</p>
+
+                                <div class="course-rating">
+                                    ★ 4.9 <span>(38 reviews)</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <strong>Rs. 1,500</strong>
+                                    <button class="details-button" data-course-details>
+                                        View Details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Course 5 -->
+                    <div class="col-md-6 col-xl-4 course-item"
+                         id="course-database"
+                         data-title="Database Management"
+                         data-subject="Computer Science"
+                         data-tutor="Usman Tariq"
+                         data-rating="4.8"
+                         data-price="2200"
+                         data-rank="5"
+                         data-duration="7 Weeks"
+                         data-overview="Learn database concepts, relational models, SQL queries and effective data management."
+                         data-prerequisites="Basic computer knowledge."
+                         data-outcomes="Understand database structures|Design relational databases|Write SQL queries|Manage database records"
+                         data-outline="Module 1: Database Fundamentals|Module 2: Relational Models|Module 3: SQL Basics|Module 4: Database Design">
+
+                        <div class="course-card">
+
+                            <div class="course-image database">
+                                <span>🗄️</span>
+                                <small>COMPUTER SCIENCE</small>
+                            </div>
+
+                            <div class="course-body">
+
+                                <div class="course-meta">
+                                    <span>Intermediate</span>
+                                    <span>7 Weeks</span>
+                                </div>
+
+                                <h3>Database Management</h3>
+
+                                <p class="instructor">Instructor: Usman Tariq</p>
+
+                                <div class="course-rating">
+                                    ★ 4.8 <span>(21 reviews)</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <strong>Rs. 2,200</strong>
+                                    <button class="details-button" data-course-details>
+                                        View Details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Course 6 -->
+                    <div class="col-md-6 col-xl-4 course-item"
+                         id="course-biology"
+                         data-title="Introduction to Biology"
+                         data-subject="Biology"
+                         data-tutor="Fatima Noor"
+                         data-rating="4.6"
+                         data-price="1700"
+                         data-rank="6"
+                         data-duration="5 Weeks"
+                         data-overview="Discover the fundamentals of biology, living organisms, cells and human body systems."
+                         data-prerequisites="No previous biology experience required."
+                         data-outcomes="Understand cell structures|Learn about living organisms|Explore human body systems|Understand basic genetics"
+                         data-outline="Module 1: Introduction to Biology|Module 2: Cell Structure|Module 3: Human Body Systems|Module 4: Introduction to Genetics">
+
+                        <div class="course-card">
+
+                            <div class="course-image biology">
+                                <span>🧬</span>
+                                <small>BIOLOGY</small>
+                            </div>
+
+                            <div class="course-body">
+
+                                <div class="course-meta">
+                                    <span>Beginner</span>
+                                    <span>5 Weeks</span>
+                                </div>
+
+                                <h3>Introduction to Biology</h3>
+
+                                <p class="instructor">Instructor: Fatima Noor</p>
+
+                                <div class="course-rating">
+                                    ★ 4.6 <span>(18 reviews)</span>
+                                </div>
+
+                                <div class="course-footer">
+                                    <strong>Rs. 1,700</strong>
+                                    <button class="details-button" data-course-details>
+                                        View Details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div id="emptyState" class="empty-state" hidden>
+                    <h3>No Courses Found</h3>
+                    <p>Try changing your search or subject filter.</p>
+                </div>
+
+            </section>
+
+
+            <!-- My Learning Progress -->
+            <section class="learning-section" id="myLearning">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Learning Progress</h2>
+                        <p>Track your progress in enrolled courses.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="progress-card">
+
+                            <span class="progress-category">COMPUTER SCIENCE</span>
+
+                            <h4>Introduction to Programming</h4>
+
+                            <p>Instructor: Sara Khan</p>
+
+                            <div class="progress-info">
+                                <span>Course Completion</span>
+                                <strong>65%</strong>
+                            </div>
+
+                            <div class="course-progress">
+                                <div style="width:65%"></div>
+                            </div>
+
+                            <p class="lesson-info">13 of 20 lessons completed</p>
+
+                            <button class="continue-button"
+                                    data-open-course="course-programming">
+                                View Course Details →
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6">
+                        <div class="progress-card">
+
+                            <span class="progress-category">MATHEMATICS</span>
+
+                            <h4>Advanced Mathematics</h4>
+
+                            <p>Instructor: Ali Muhammad</p>
+
+                            <div class="progress-info">
+                                <span>Course Completion</span>
+                                <strong>40%</strong>
+                            </div>
+
+                            <div class="course-progress">
+                                <div style="width:40%"></div>
+                            </div>
+
+                            <p class="lesson-info">8 of 20 lessons completed</p>
+
+                            <button class="continue-button"
+                                    data-open-course="course-mathematics">
+                                View Course Details →
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Certificates -->
+            <section class="certificate-section" id="certificates">
+
+                <div class="certificate-icon">🏆</div>
+
+                <div>
+                    <h3>Course Certificates</h3>
+                    <p>
+                        Certificates become available after completing the
+                        required lessons and course completion criteria.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <footer class="page-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- Course Details Modal -->
+<div class="modal fade" id="courseDetailsModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content course-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Course Details</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <span class="course-modal-category" id="detailSubject"></span>
+
+                <h3 id="detailTitle"></h3>
+
+                <p id="detailOverview" class="detail-description"></p>
+
+                <div class="detail-stats">
+                    <span><strong>Instructor:</strong> <span id="detailTutor"></span></span>
+                    <span><strong>Duration:</strong> <span id="detailDuration"></span></span>
+                    <span><strong>Rating:</strong> ★ <span id="detailRating"></span></span>
+                    <span><strong>Fee:</strong> Rs. <span id="detailPrice"></span></span>
+                </div>
+
+                <hr>
+
+                <h5>Prerequisites</h5>
+                <p id="detailPrerequisites"></p>
+
+                <h5>Learning Outcomes</h5>
+                <ul id="detailOutcomes"></ul>
+
+                <h5>Course Content</h5>
+                <div id="detailOutline" class="outline-list"></div>
+
+                <div class="enrollment-notice" id="enrollmentFeedback" hidden></div>
+
+                <button class="enroll-button" id="enrollButton">
+                    Enroll in This Course
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/courses.js"></script>
+
+</body>
+</html>

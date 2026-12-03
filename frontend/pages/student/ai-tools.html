@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learning Tools | EduBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/ai-tools.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../../index.html" class="brand">
+            <span class="brand-icon">E</span>
+            EduBridge
+        </a>
+
+        <p class="nav-heading">STUDENT WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+            <a href="#recommendations" class="nav-link">♙ Find Tutors</a>
+            <a href="#suggestions" class="nav-link">▤ Learning Suggestions</a>
+            <a href="#summaries" class="nav-link">◷ Session Summaries</a>
+            <a href="#assistant" class="nav-link active">✦ AI Assistant</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <strong>Need Help?</strong>
+                <p>Get assistance with your learning activities.</p>
+                <a href="#assistant">Ask Assistant →</a>
+            </div>
+
+            <a href="../auth/login.html" class="logout-link">↪ Log Out</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <span class="topbar-title">AI Learning Workspace</span>
+
+            <div class="user-info">
+                <div class="avatar">ST</div>
+
+                <div>
+                    <strong>Student Name</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <main class="page-content">
+
+            <!-- Page Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">SMARTER LEARNING WITH EDUBRIDGE</span>
+
+                    <h1>Your AI Learning Assistant</h1>
+
+                    <p>
+                        Discover suitable tutors, improve your learning
+                        and get helpful answers in one place.
+                    </p>
+                </div>
+
+                <span class="demo-label">Frontend Demo</span>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-icon blue">♙</div>
+                    <p>Recommended Tutors</p>
+                    <h2 id="tutorCount">0</h2>
+                    <small>Based on learning preferences</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">✦</div>
+                    <p>Learning Suggestions</p>
+                    <h2 id="suggestionCount">0</h2>
+                    <small>Personalized study guidance</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon purple">▤</div>
+                    <p>Session Summaries</p>
+                    <h2 id="sessionCount">0</h2>
+                    <small>Available learning summaries</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">✓</div>
+                    <p>Reviewed Suggestions</p>
+                    <h2 id="reviewedCount">0</h2>
+                    <small>Your reviewed learning tasks</small>
+                </div>
+
+            </section>
+
+
+            <!-- Tutor Recommendations -->
+            <section class="panel section-panel" id="recommendations">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>AI-Based Tutor Recommendations</h2>
+                        <p>
+                            Explore tutors according to your subject
+                            preferences and learning requirements.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">FR-65</span>
+                </div>
+
+
+                <div class="filter-area">
+
+                    <div class="filter-group">
+                        <label for="subjectFilter">Select Subject</label>
+
+                        <select id="subjectFilter">
+                            <option value="all">All Subjects</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Physics">Physics</option>
+                            <option value="English">English</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="budgetFilter">Maximum Hourly Fee</label>
+
+                        <select id="budgetFilter">
+                            <option value="2000">Rs. 2,000</option>
+                            <option value="1800">Rs. 1,800</option>
+                            <option value="1500">Rs. 1,500</option>
+                            <option value="1200">Rs. 1,200</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="tutor-grid" id="tutorGrid">
+                </div>
+
+                <p class="demo-note">
+                    Recommendations use sample subject preferences,
+                    learning activity and tutor information.
+                </p>
+
+            </section>
+
+
+            <!-- Learning Suggestions -->
+            <section class="panel section-panel" id="suggestions">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Personalized Learning Suggestions</h2>
+                        <p>
+                            Identify areas for improvement and focus
+                            on topics that need additional practice.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">FR-66</span>
+                </div>
+
+                <div class="suggestion-grid" id="suggestionGrid">
+                </div>
+
+            </section>
+
+
+            <!-- Live Session Summaries -->
+            <section class="panel section-panel" id="summaries">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Live Session Summaries</h2>
+                        <p>
+                            Review important topics and tasks from
+                            previous learning sessions.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">FR-67</span>
+                </div>
+
+
+                <div class="session-select">
+
+                    <label for="sessionSelect">Choose a Session</label>
+
+                    <select id="sessionSelect">
+                    </select>
+
+                </div>
+
+
+                <div class="session-summary-box">
+
+                    <div class="session-header">
+
+                        <div>
+                            <h3 id="sessionTitle">Session Title</h3>
+
+                            <p id="sessionDetails">
+                                Session information
+                            </p>
+                        </div>
+
+                        <span class="summary-status">Summary Available</span>
+
+                    </div>
+
+
+                    <div class="summary-section">
+
+                        <h4>Session Overview</h4>
+
+                        <p id="sessionSummary">
+                        </p>
+
+                    </div>
+
+
+                    <div class="summary-columns">
+
+                        <div class="summary-section">
+
+                            <h4>Key Topics Covered</h4>
+
+                            <ul id="sessionTopics">
+                            </ul>
+
+                        </div>
+
+
+                        <div class="summary-section">
+
+                            <h4>Recommended Follow-up Tasks</h4>
+
+                            <ul id="sessionTasks">
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="demo-note">
+                    Session summaries shown here are sample records.
+                    Actual summaries will be generated from authorized
+                    live-session information.
+                </p>
+
+            </section>
+
+
+            <!-- RAG Assistant -->
+            <section class="panel section-panel assistant-panel" id="assistant">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>EduBridge AI Assistant</h2>
+
+                        <p>
+                            Ask questions about courses, tutoring,
+                            assignments and learning activities.
+                        </p>
+                    </div>
+
+                    <span class="section-tag">FR-68</span>
+
+                </div>
+
+
+                <div class="assistant-status">
+
+                    <div>
+                        <span class="status-dot"></span>
+                        <strong id="assistantStatus">Demo Knowledge Base</strong>
+                    </div>
+
+                    <button type="button" id="fallbackToggle" class="fallback-button">
+                        Simulate AI Outage
+                    </button>
+
+                </div>
+
+
+                <div class="fallback-notice" id="fallbackNotice" hidden>
+                    The AI service is unavailable. Basic help is still
+                    available through the built-in knowledge base.
+                </div>
+
+
+                <div class="chat-container">
+
+                    <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+                        <div class="chat-message assistant-message">
+
+                            <div class="message-avatar">E</div>
+
+                            <div class="message-content">
+                                <strong>EduBridge Assistant</strong>
+
+                                <p>
+                                    Hello! I can help you with courses,
+                                    tutor discovery, attendance, payments,
+                                    assignments and other EduBridge
+                                    learning activities. What would you
+                                    like to know?
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-questions" id="quickQuestions">
+
+                        <button type="button" data-question="How can I enroll in a course?">
+                            Course Enrollment
+                        </button>
+
+                        <button type="button" data-question="How is attendance recorded?">
+                            Attendance
+                        </button>
+
+                        <button type="button" data-question="How does payment and escrow work?">
+                            Payments
+                        </button>
+
+                        <button type="button" data-question="How can I find a suitable tutor?">
+                            Finding Tutors
+                        </button>
+
+                    </div>
+
+
+                    <form id="chatForm" class="chat-form">
+
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Ask something about EduBridge..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button type="submit">
+                            Send →
+                        </button>
+
+                    </form>
+
+
+                    <div class="chat-footer">
+                        This is a frontend demonstration using sample
+                        knowledge-base answers. No external AI service
+                        is connected yet.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="page-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script src="../../assets/js/ai-tools.js"></script>
+
+</body>
+</html>

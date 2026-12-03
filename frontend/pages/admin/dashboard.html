@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | EduBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../../index.html" class="brand">
+            <span class="brand-icon">E</span>
+            EduBridge
+        </a>
+
+        <p class="nav-heading">ADMIN WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">▦ Dashboard</a>
+            <a href="#users" class="nav-link">♙ User Management</a>
+            <a href="#verification" class="nav-link">✓ Tutor Verification</a>
+            <a href="#moderation" class="nav-link">▤ Content Moderation</a>
+            <a href="#disputes" class="nav-link">⚖ Disputes</a>
+            <a href="#transactions" class="nav-link">▣ Transactions</a>
+            <a href="#analytics" class="nav-link">↗ Analytics</a>
+            <a href="#audit" class="nav-link">◷ Audit Logs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <strong>Admin Support</strong>
+                <p>Manage platform activities and review important requests.</p>
+            </div>
+
+            <a href="../auth/login.html" class="logout-link">↪ Log Out</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <span class="topbar-title">Administration Panel</span>
+
+            <div class="user-info">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <main class="page-content" id="overview">
+
+            <!-- Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">EDUBRIDGE ADMINISTRATION</span>
+
+                    <h1>Platform Management</h1>
+
+                    <p>
+                        Manage users, review requests, monitor transactions
+                        and maintain platform activities.
+                    </p>
+                </div>
+
+                <span class="demo-label">Frontend Demo</span>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-icon blue">♙</div>
+                    <p>Total Users</p>
+                    <h2 id="totalUsers">0</h2>
+                    <small>Registered platform accounts</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">◷</div>
+                    <p>Pending Verifications</p>
+                    <h2 id="pendingVerifications">0</h2>
+                    <small>Tutor requests awaiting review</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon purple">⚑</div>
+                    <p>Open Reports</p>
+                    <h2 id="openReports">0</h2>
+                    <small>Reported content awaiting review</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">⚖</div>
+                    <p>Open Disputes</p>
+                    <h2 id="openDisputes">0</h2>
+                    <small>Disputes requiring attention</small>
+                </div>
+
+            </section>
+
+
+            <!-- User Management -->
+            <section class="panel section-panel" id="users">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>User Account Management</h2>
+                        <p>View registered accounts and manage their account status.</p>
+                    </div>
+
+                    <span class="section-tag">FR-70</span>
+                </div>
+
+
+                <div class="table-controls">
+
+                    <input
+                        type="search"
+                        id="userSearch"
+                        placeholder="Search by name, email or ID..."
+                    >
+
+                    <select id="roleFilter">
+                        <option value="All">All Roles</option>
+                        <option value="Student">Student</option>
+                        <option value="Tutor">Tutor</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Administrator">Administrator</option>
+                    </select>
+
+                    <select id="userStatusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Suspended">Suspended</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p id="userEmpty" class="empty-message" hidden>
+                    No matching users found.
+                </p>
+
+            </section>
+
+
+            <!-- Tutor Verification -->
+            <section class="panel section-panel" id="verification">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Tutor Verification Requests</h2>
+                        <p>Review tutor profiles and submitted qualification documents.</p>
+                    </div>
+
+                    <span class="section-tag">FR-71</span>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tutor</th>
+                                <th>Subject</th>
+                                <th>Qualification</th>
+                                <th>Document</th>
+                                <th>Status</th>
+                                <th>Decision</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="verificationTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Content Moderation -->
+            <section class="panel section-panel" id="moderation">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Reported Content and Complaints</h2>
+                        <p>Review reported community posts and take moderation decisions.</p>
+                    </div>
+
+                    <span class="section-tag">FR-72</span>
+                </div>
+
+
+                <div id="reportsList" class="reports-list">
+                </div>
+
+            </section>
+
+
+            <!-- Dispute Management -->
+            <section class="panel section-panel" id="disputes">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Payment Dispute Management</h2>
+                        <p>Review reported payment issues and record their resolution.</p>
+                    </div>
+
+                    <span class="section-tag">FR-73</span>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Case ID</th>
+                                <th>Transaction</th>
+                                <th>Reported By</th>
+                                <th>Issue</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="disputesTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Transaction Monitoring -->
+            <section class="panel section-panel" id="transactions">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Transaction Monitoring</h2>
+                        <p>Monitor platform payment records and transaction statuses.</p>
+                    </div>
+
+                    <span class="section-tag">FR-74</span>
+                </div>
+
+
+                <div class="table-controls">
+
+                    <input
+                        type="search"
+                        id="transactionSearch"
+                        placeholder="Search transaction ID or user..."
+                    >
+
+                    <select id="transactionFilter">
+                        <option value="All">All Transactions</option>
+                        <option value="Successful">Successful</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Refunded">Refunded</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>User</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionsTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p class="demo-note">
+                    Transaction information is displayed for monitoring.
+                    Payment status changes are not available from this dashboard.
+                </p>
+
+            </section>
+
+
+            <!-- Analytics -->
+            <section class="panel section-panel" id="analytics">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Platform Analytics</h2>
+                        <p>Overview of users, courses, payments and platform activity.</p>
+                    </div>
+
+                    <span class="section-tag">FR-75</span>
+                </div>
+
+
+                <div class="analytics-grid">
+
+                    <div class="analytics-card">
+                        <span>Total Students</span>
+                        <h2 id="studentAnalytics">0</h2>
+                        <small>Registered student accounts</small>
+                    </div>
+
+                    <div class="analytics-card">
+                        <span>Total Tutors</span>
+                        <h2 id="tutorAnalytics">0</h2>
+                        <small>Registered tutor accounts</small>
+                    </div>
+
+                    <div class="analytics-card">
+                        <span>Active Courses</span>
+                        <h2 id="courseAnalytics">0</h2>
+                        <small>Available platform courses</small>
+                    </div>
+
+                    <div class="analytics-card">
+                        <span>Successful Payments</span>
+                        <h2 id="paymentAnalytics">0</h2>
+                        <small>Recorded successful transactions</small>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-section">
+
+                    <h3>Course Enrollment Overview</h3>
+
+                    <div id="courseChart" class="course-chart">
+                    </div>
+
+                </div>
+
+                <p class="demo-note">
+                    Analytics are calculated from the sample records
+                    included in this frontend demonstration.
+                </p>
+
+            </section>
+
+
+            <!-- Audit Logs -->
+            <section class="panel section-panel" id="audit">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Administrative Audit Logs</h2>
+                        <p>Review important administrative actions and their recorded details.</p>
+                    </div>
+
+                    <span class="section-tag">FR-76</span>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Log ID</th>
+                                <th>Administrator</th>
+                                <th>Action</th>
+                                <th>Affected Record</th>
+                                <th>Date and Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="auditTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p class="demo-note">
+                    Important actions performed in this demonstration
+                    are added to the audit log during the current page session.
+                </p>
+
+            </section>
+
+
+            <footer class="page-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script src="../../assets/js/admin-dashboard.js"></script>
+
+</body>
+</html>

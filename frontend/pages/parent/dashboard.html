@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parent Dashboard | EduBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/parent-dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../../index.html" class="brand">
+            <span class="brand-icon">E</span>
+            EduBridge
+        </a>
+
+        <p class="nav-heading">PARENT WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">▦ Dashboard</a>
+            <a href="#students" class="nav-link">♙ Linked Students</a>
+            <a href="#courses" class="nav-link">▤ Enrolled Courses</a>
+            <a href="#attendance" class="nav-link">◷ Attendance</a>
+            <a href="#progress" class="nav-link">↗ Progress Reports</a>
+            <a href="#alerts" class="nav-link">♧ Notifications</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <strong>Need Help?</strong>
+                <p>Contact our support team for assistance with your account.</p>
+                <a href="#">Get Support →</a>
+            </div>
+
+            <a href="../auth/login.html" class="logout-link">↪ Log Out</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-title">
+                <span>Parent / Guardian Account</span>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">PG</div>
+
+                <div>
+                    <strong>Parent Name</strong>
+                    <small>Parent Account</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="page-content" id="overview">
+
+            <!-- Page Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">PARENT WORKSPACE</span>
+                    <h1>Student Progress Overview</h1>
+                    <p>Stay informed about your child's learning activities and academic progress.</p>
+                </div>
+
+                <span class="demo-label">Frontend Demo</span>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-icon blue">▤</div>
+                    <p>Active Courses</p>
+                    <h2 id="activeCourses">0</h2>
+                    <small>Currently enrolled courses</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">✓</div>
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">0%</h2>
+                    <small>Recorded session attendance</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon purple">★</div>
+                    <p>Completed Milestones</p>
+                    <h2 id="completedMilestones">0</h2>
+                    <small>Learning achievements</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">♧</div>
+                    <p>Important Alerts</p>
+                    <h2 id="alertCount">0</h2>
+                    <small>Recent student updates</small>
+                </div>
+
+            </section>
+
+
+            <!-- Student Overview and Linking -->
+            <section class="content-grid" id="students">
+
+                <div class="panel student-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Linked Student Overview</h2>
+                            <p>Select a student to view their individual records.</p>
+                        </div>
+                    </div>
+
+                    <div class="student-select-area">
+
+                        <label for="studentSelect">Select Student</label>
+
+                        <select id="studentSelect">
+                        </select>
+
+                    </div>
+
+                    <div class="student-profile">
+
+                        <div class="student-avatar" id="studentAvatar">AK</div>
+
+                        <div class="student-details">
+                            <h3 id="studentName">Student Name</h3>
+                            <p id="studentGrade">Grade</p>
+                            <p id="studentEmail">Email</p>
+                        </div>
+
+                        <span class="link-status" id="studentLinkStatus">
+                            Linked
+                        </span>
+
+                    </div>
+
+                    <div class="student-extra">
+                        <span>Student ID</span>
+                        <strong id="studentId">—</strong>
+                    </div>
+
+                    <div class="student-extra">
+                        <span>Institution</span>
+                        <strong id="studentSchool">—</strong>
+                    </div>
+
+                    <button type="button" class="outline-button" id="unlinkStudentBtn">
+                        Request Link Removal
+                    </button>
+
+                    <p id="unlinkMessage" class="form-message"></p>
+
+                </div>
+
+
+                <!-- Link Another Student -->
+                <div class="panel link-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Link Another Student</h2>
+                            <p>Send a request to connect another student account.</p>
+                        </div>
+                    </div>
+
+                    <form id="linkStudentForm">
+
+                        <div class="form-group">
+                            <label for="studentLinkEmail">Student Email Address</label>
+
+                            <input
+                                type="email"
+                                id="studentLinkEmail"
+                                placeholder="Enter student's registered email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="relationship">Relationship</label>
+
+                            <select id="relationship" required>
+                                <option value="">Select relationship</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Guardian">Legal Guardian</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Send Link Request →
+                        </button>
+
+                        <p id="linkMessage" class="form-message">
+                            Student authorization is required before access is granted.
+                        </p>
+
+                    </form>
+
+                    <div class="pending-section">
+                        <h3>Pending Link Requests</h3>
+                        <div id="pendingLinks">
+                            <p class="empty-message">No pending requests.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Courses and Attendance -->
+            <section class="content-grid" id="courses">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Enrolled Courses</h2>
+                            <p>Monitor the student's active learning activities.</p>
+                        </div>
+                    </div>
+
+                    <div id="courseList" class="course-list">
+                    </div>
+
+                </div>
+
+
+                <!-- Attendance -->
+                <div class="panel" id="attendance">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Attendance Overview</h2>
+                            <p>Review recorded attendance and missed sessions.</p>
+                        </div>
+                    </div>
+
+                    <div class="attendance-summary">
+
+                        <div>
+                            <strong id="presentCount">0</strong>
+                            <span>Present</span>
+                        </div>
+
+                        <div>
+                            <strong id="lateCount">0</strong>
+                            <span>Late</span>
+                        </div>
+
+                        <div>
+                            <strong id="missedCount">0</strong>
+                            <span>Missed</span>
+                        </div>
+
+                    </div>
+
+                    <h3 class="subheading">Recent Attendance Records</h3>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Session</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="attendanceTable">
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Progress Reports and AI Summary -->
+            <section class="content-grid" id="progress">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Academic Progress Reports</h2>
+                            <p>View subject-wise performance and learning milestones.</p>
+                        </div>
+                    </div>
+
+                    <div id="progressList" class="progress-list">
+                    </div>
+
+                    <div class="milestone-section">
+                        <h3>Completed Learning Milestones</h3>
+                        <div id="milestoneList" class="milestone-list">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- AI Summary -->
+                <div class="panel ai-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>AI Performance Summary</h2>
+                            <p>A summarized view of the student's learning progress.</p>
+                        </div>
+
+                        <span class="ai-label">AI Preview</span>
+                    </div>
+
+                    <div class="ai-icon">✦</div>
+
+                    <h3 id="summaryTitle">Learning Performance</h3>
+
+                    <p id="summaryText" class="summary-text">
+                        Select a student to view their performance summary.
+                    </p>
+
+                    <div class="summary-basis">
+                        <strong>Summary Based On</strong>
+                        <p id="summaryBasis">Available academic records</p>
+                    </div>
+
+                    <p class="disclaimer">
+                        Demonstration content only. Actual AI summaries will be
+                        generated after backend and AI service integration.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Important Alerts -->
+            <section class="panel alerts-panel" id="alerts">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Important Student Alerts</h2>
+                        <p>Stay updated about significant learning activities.</p>
+                    </div>
+                </div>
+
+                <div id="alertsList" class="alerts-list">
+                </div>
+
+            </section>
+
+
+            <footer class="page-footer">
+                © 2026 EduBridge. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="../../assets/js/parent-dashboard.js"></script>
+
+</body>
+</html>

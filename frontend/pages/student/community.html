@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community & Q&A | EduBridge</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../assets/css/community.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="../../index.html" class="brand">
+        <span class="brand-icon">E</span>
+        EduBridge
+    </a>
+
+    <nav>
+        <a href="dashboard.html">Student Dashboard</a>
+        <a href="../tutor/dashboard.html">Tutor Dashboard</a>
+    </nav>
+
+    <div class="profile">
+        <div class="avatar">A</div>
+        <div>
+            <strong>Community Member</strong>
+            <small>Student & Tutor Space</small>
+        </div>
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- Page Heading -->
+
+    <section class="hero">
+
+        <div>
+            <span class="eyebrow">LEARN TOGETHER</span>
+
+            <h1>Community & Q&A</h1>
+
+            <p>
+                Ask questions, share knowledge and connect with
+                students and tutors across EduBridge.
+            </p>
+        </div>
+
+        <div class="hero-icon">✦</div>
+
+    </section>
+
+
+    <!-- Community Layout -->
+
+    <div class="community-layout">
+
+        <div class="main-content">
+
+            <!-- Create Post -->
+
+            <section class="panel create-panel">
+
+                <div class="panel-title">
+                    <h2>Start a Discussion</h2>
+                    <span>Share your knowledge</span>
+                </div>
+
+                <form id="createPostForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="authorName">Your Name</label>
+                            <input
+                                type="text"
+                                id="authorName"
+                                value="Ayesha Khan"
+                                maxlength="50"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authorRole">Your Role</label>
+
+                            <select id="authorRole">
+                                <option value="Student">Student</option>
+                                <option value="Tutor">Tutor</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postTitle">Post Title</label>
+
+                        <input
+                            type="text"
+                            id="postTitle"
+                            placeholder="What would you like to discuss?"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="postType">Post Type</label>
+
+                            <select id="postType">
+                                <option value="Question">Ask a Question</option>
+                                <option value="Discussion">Start a Discussion</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postCategory">Subject</label>
+
+                            <select id="postCategory" required>
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Physics">Physics</option>
+                                <option value="English">English</option>
+                                <option value="Study Tips">Study Tips</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="postDescription">Description</label>
+
+                        <textarea
+                            id="postDescription"
+                            rows="4"
+                            maxlength="1200"
+                            placeholder="Explain your question or share your thoughts..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-footer">
+
+                        <small>Be respectful and keep discussions educational.</small>
+
+                        <button type="submit" class="primary-button">
+                            + Publish Post
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Discussion Feed -->
+
+            <section class="feed-section">
+
+                <div class="feed-heading">
+                    <div>
+                        <h2>Community Discussions</h2>
+                        <p>Explore questions and discussions from members.</p>
+                    </div>
+
+                    <span id="postCount">0 Posts</span>
+                </div>
+
+
+                <!-- Search and Filters -->
+
+                <div class="feed-controls">
+
+                    <input
+                        type="search"
+                        id="searchPosts"
+                        placeholder="Search discussions..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="All">All Subjects</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Physics">Physics</option>
+                        <option value="English">English</option>
+                        <option value="Study Tips">Study Tips</option>
+                        <option value="General">General</option>
+                    </select>
+
+                    <select id="sortPosts">
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+
+                </div>
+
+
+                <div id="postFeed" class="post-feed">
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Right Sidebar -->
+
+        <aside class="community-sidebar">
+
+            <section class="side-card">
+
+                <h3>Community Overview</h3>
+
+                <div class="overview-item">
+                    <span>Total Discussions</span>
+                    <strong id="totalDiscussions">0</strong>
+                </div>
+
+                <div class="overview-item">
+                    <span>Total Answers</span>
+                    <strong id="totalAnswers">0</strong>
+                </div>
+
+                <div class="overview-item">
+                    <span>Active Contributors</span>
+                    <strong id="totalContributors">0</strong>
+                </div>
+
+            </section>
+
+
+            <section class="side-card">
+
+                <h3>Popular Subjects</h3>
+
+                <div class="topic-list">
+
+                    <div class="topic-item">
+                        <span>Mathematics</span>
+                        <span>01</span>
+                    </div>
+
+                    <div class="topic-item">
+                        <span>Computer Science</span>
+                        <span>02</span>
+                    </div>
+
+                    <div class="topic-item">
+                        <span>Physics</span>
+                        <span>03</span>
+                    </div>
+
+                    <div class="topic-item">
+                        <span>Study Tips</span>
+                        <span>04</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="side-card guidelines">
+
+                <h3>Community Guidelines</h3>
+
+                <ul>
+                    <li>Respect every member.</li>
+                    <li>Share useful and relevant information.</li>
+                    <li>Avoid inappropriate content.</li>
+                    <li>Keep questions clear and educational.</li>
+                    <li>Help others learn and improve.</li>
+                </ul>
+
+            </section>
+
+
+            <section class="badge-card">
+
+                <div class="badge-icon">★</div>
+
+                <h3>Helpful Contributor</h3>
+
+                <p>
+                    Share useful answers and participate
+                    in discussions to contribute to the community.
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    <footer>
+        © 2026 EduBridge. All rights reserved.
+    </footer>
+
+</main>
+
+
+<script src="../../assets/js/community.js"></script>
+
+</body>
+</html>
